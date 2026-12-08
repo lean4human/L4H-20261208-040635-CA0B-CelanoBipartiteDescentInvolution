@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=([n],E)$ be a finite simple bipartite graph, and let $D$ be any orientation of $G$.",
+      "id": "graph-and-orientation",
+      "lean_fragment": "∀ (n : ℕ) (arcs : Finset (Fin n × Fin n)),\n    celanoSimpleOrientation arcs → celanoBipartite arcs →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{des}_D(\\sigma)$ be the number of arcs $u\\to v$ in $D$ with $\\sigma(u)>\\sigma(v)$.",
+      "id": "labelings-and-descents",
+      "lean_fragment": "(arcs.filter fun e => labeling e.2 < labeling e.1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $1\\le k\\le n$, the induced graph $G[\\{v_1,\\ldots,v_k\\}]$ has an even number of edges.",
+      "id": "prefix-parity",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k ≤ n → Even (celanoInducedEdges arcs order k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $\\varphi(\\varphi(\\sigma))=\\sigma$ for every $\\sigma\\in S_n$.",
+      "id": "explicit-involution",
+      "lean_fragment": "∃ phi : Equiv.Perm (Fin n) → Equiv.Perm (Fin n),\n      Function.Involutive phi ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi(\\sigma)=\\sigma$ exactly when the inverse labeling $(\\sigma^{-1}(1),\\ldots,\\sigma^{-1}(n))$ is an even sequence.",
+      "id": "exact-fixed-points",
+      "lean_fragment": "(∀ labeling, phi labeling = labeling ↔ celanoEvenSequence arcs labeling.symm)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(-1)^{\\operatorname{des}_D(\\sigma)}=-(-1)^{\\operatorname{des}_D(\\varphi(\\sigma))}.$$",
+      "id": "sign-reversal",
+      "lean_fragment": "(∀ labeling, phi labeling ≠ labeling →\n        (-1 : ℤ) ^ celanoDescentCount arcs labeling =\n          -((-1 : ℤ) ^ celanoDescentCount arcs (phi labeling)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7c33200eb9523c98521275f97ff221c654f177e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for a single involution on all labelings for each finite simple bipartite graph and each orientation. The supplied solution gives the explicit longest odd induced prefix reversal and proves all three conditions.",
+      "credit": "Kyle Celano, Nicholas Sieger and Sam Spiro posed Problem 6.3 and proved the counting identity in Theorem 1.4, using the bipartite recurrence in Corollary 3.11. Their path reference is Stanley, Exercise 135(b), which treats the odd-order path with consecutive orientation. Whole-order reversal handles odd total edge count as in Even-Zohar, Lemma 10(2), and the source paper, Proposition 2.1(a) and Lemma 3.4. The full construction and written proof were posted by loning for TrureTuring in issue #37070 and formalized in PR #37105.",
+      "motivation": "Pair opposite contributions to the evaluation at −1 and identify the remaining labelings by their induced-prefix edge counts.",
+      "statement": "Let $G=([n],E)$ be a finite simple bipartite graph, and let $D$ be any orientation of $G$. A labeling is a bijection $\\sigma:[n]\\to[n]$. Let $\\operatorname{des}_D(\\sigma)$ be the number of arcs $u\\to v$ in $D$ with $\\sigma(u)>\\sigma(v)$. An ordering $(v_1,\\ldots,v_n)$ of the vertices is an **even sequence** if, for each $1\\le k\\le n$, the induced graph $G[\\{v_1,\\ldots,v_k\\}]$ has an even number of edges.\n\nConstruct an explicit map $\\varphi:S_n\\to S_n$ on the labelings satisfying all three conditions.\n\n1. $\\varphi(\\varphi(\\sigma))=\\sigma$ for every $\\sigma\\in S_n$.\n2. $\\varphi(\\sigma)=\\sigma$ exactly when the inverse labeling $(\\sigma^{-1}(1),\\ldots,\\sigma^{-1}(n))$ is an even sequence.\n3. For every $\\sigma$ with $\\varphi(\\sigma)\\ne\\sigma$,\n   $$(-1)^{\\operatorname{des}_D(\\sigma)}=-(-1)^{\\operatorname{des}_D(\\varphi(\\sigma))}.$$",
+      "title": "Celano–Sieger–Spiro Problem 6.3: A sign-reversing involution for bipartite graphs"
+    },
+    "zh": {
+      "contribution": "对每个有限二部简单图及其每个取向，冻结目标要求在全部标号上给出同一个对合。解答显式反转诱导边数为奇数的最长前缀，并证明三条性质。",
+      "credit": "Kyle Celano、Nicholas Sieger 和 Sam Spiro 提出问题 6.3，并在定理 1.4 利用推论 3.11 的二部图递推证明计数恒等式。原文引用 Stanley 习题 135(b)，其论证处理顺向奇数阶路径。Even-Zohar 引理 10(2) 以及原文命题 2.1(a) 和引理 3.4 涵盖总边数为奇数的全序反转。TrureTuring 的 loning 在 Issue #37070 公开完整构造和书面证明，形式化见 PR #37105。",
+      "motivation": "通过配对使欧拉多项式在 −1 处的异号贡献抵消，并用各诱导前缀的边数刻画保留下来的标号。",
+      "statement": "设 $G=([n],E)$ 是有限二部简单图，$D$ 是 $G$ 的任意取向。标号 $\\sigma:[n]\\to[n]$ 是一个双射。记 $\\operatorname{des}_D(\\sigma)$ 为 $D$ 中满足 $\\sigma(u)>\\sigma(v)$ 的弧 $u\\to v$ 的条数。若对每个 $1\\le k\\le n$，顶点排序 $(v_1,\\ldots,v_n)$ 的前 $k$ 个顶点诱导出的子图 $G[\\{v_1,\\ldots,v_k\\}]$ 都有偶数条边，则称该排序为**偶序列**。\n\n在标号集合 $S_n$ 上显式构造映射 $\\varphi:S_n\\to S_n$，使其满足以下三个条件。\n\n1. 对每个 $\\sigma\\in S_n$，有 $\\varphi(\\varphi(\\sigma))=\\sigma$。\n2. $\\varphi(\\sigma)=\\sigma$ 当且仅当逆标号给出的顶点排序 $(\\sigma^{-1}(1),\\ldots,\\sigma^{-1}(n))$ 是偶序列。\n3. 若 $\\varphi(\\sigma)\\ne\\sigma$，则\n   $$(-1)^{\\operatorname{des}_D(\\sigma)}=-(-1)^{\\operatorname{des}_D(\\varphi(\\sigma))}.$$",
+      "title": "Celano、Sieger 与 Spiro 的问题 6.3：二部图标号的反号对合"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-040635-CA0B-CelanoBipartiteDescentInvolution",
+  "review_scope": {
+    "boundary_cases": "The unique permutation at n = 0 and all permutations of edgeless graphs are fixed. An odd total edge count yields full reversal and no fixed points.",
+    "correspondence": {
+      "conclusion": "One involution on the labelings has the prescribed biconditional for fixed points and gives opposite descent signs on every moved labeling.",
+      "correspondence": "The Chinese and English fields preserve the same domain, orientation quantifier, induced prefix condition, inverse labeling convention, involutivity, fixed-point equivalence and sign equality. The Git target encodes these clauses and the reviewed solution exhibits the required explicit witness.",
+      "definitions": "Fin n is [n] shifted down by one. Permutations are vertex-to-label bijections and their inverses are vertex orders. Sym2 counts unordered induced edges. Descents compare the tail and head labels strictly.",
+      "hypotheses": "Every finite simple bipartite graph and every orientation. Finset arcs exclude multiplicities, and the orientation predicate excludes loops and opposite arc pairs. The two-color predicate imposes exactly bipartiteness.",
+      "reviewer": "site-review-ZMn5BZAcIY5_WE_SuQy5rlvWZzU4Y5SLIwcA2FEAq_8",
+      "scope": "Complete Problem 6.3. The pinned witness applies to every finite simple orientation, which includes the bipartite problem as stated. The counting identity and earlier reversal special cases have their separate credits.",
+      "source_statement": "Celano, Sieger and Spiro, Eulerian Polynomials for Digraphs, arXiv:2309.07240v2, Definition 1.3 (p. 3) and Problem 6.3(a)–(b) (pp. 33–34)."
+    },
+    "dependencies": "Mathlib finite sets, equivalences, symmetric pairs, parity and integers. The explicit solution uses TrureTuring problem_6_3 at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "domains": "Natural n, the finite set of directed arcs on Fin n, permutations of Fin n and integer signed weights.",
+    "nonvacuity": "A one-edge graph is bipartite and the map actually moves its two labelings. Edgeless graphs always satisfy both graph hypotheses.",
+    "preparer": "site-publication-e7c33200eb9523c98521275f97ff221c654f177e",
+    "reviewer": "site-review-ZMn5BZAcIY5_WE_SuQy5rlvWZzU4Y5SLIwcA2FEAq_8",
+    "source_sha256": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee",
+    "target_digest": "242cb7ad440e34bb86a31f33b47f038fbfeaa720d75cb3189e2c7dbfceab446b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kyle Celano",
+      "Nicholas Sieger",
+      "Sam Spiro"
+    ],
+    "locator": "§6, Problem 6.3, printed pp. 33–34. Definition 1.3 (even sequences) is on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Celano, Sieger and Spiro posed the construction and proved the counting identity in Theorem 1.4. The paper cites Richard P. Stanley for the path case. Chaim Even-Zohar uses full reversal when the total edge count is odd. The TrureTuring team supplied the last-odd-prefix construction and proof for all finite simple orientations (public proof posted by loning in issue #37070, formalization merged in PR #37105). The pinned theorem problem_6_3 verifies involutivity, the exact even-sequence fixed points and reversal of the signed descent weight.",
+    "revision": "e7c33200eb9523c98521275f97ff221c654f177e",
+    "sha256": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee"
+  },
+  "source_digest": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee",
+  "sources": {
+    "README.md": {
+      "sha256": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Int.Defs\nimport Mathlib.Algebra.Ring.Parity\nimport Mathlib.Data.Fintype.Basic\nimport Mathlib.Data.Sym.Sym2\n\n/-- A finite arc set encodes an orientation of a simple graph when each arc has\n    distinct endpoints and its reverse is absent. -/\ndef celanoSimpleOrientation {n : ℕ} (arcs : Finset (Fin n × Fin n)) : Prop :=\n  ∀ e ∈ arcs, e.1 ≠ e.2 ∧ e.swap ∉ arcs\n\n/-- A bipartition assigns each vertex to one of two parts and separates the endpoints of every arc. -/\ndef celanoBipartite {n : ℕ} (arcs : Finset (Fin n × Fin n)) : Prop :=\n  ∃ part : Fin n → Bool, ∀ e ∈ arcs, part e.1 ≠ part e.2\n\n/-- The vertices in the first `k` positions of an order listed from lowest label to highest. -/\ndef celanoPrefixVertices {n : ℕ} (order : Equiv.Perm (Fin n)) (k : ℕ) : Finset (Fin n) :=\n  (Finset.univ.filter fun i : Fin n => i.val < k).map order.toEmbedding\n\n/-- The undirected edges induced by that prefix. -/\ndef celanoInducedEdges {n : ℕ} (arcs : Finset (Fin n × Fin n))\n    (order : Equiv.Perm (Fin n)) (k : ℕ) : Finset (Sym2 (Fin n)) :=\n  (arcs.filter fun e => e.1 ∈ celanoPrefixVertices order k ∧\n    e.2 ∈ celanoPrefixVertices order k).image (fun e => Sym2.mk e.1 e.2)\n\n/-- Celano, Sieger and Spiro, Definition 1.3. -/\ndef celanoEvenSequence {n : ℕ} (arcs : Finset (Fin n × Fin n))\n    (order : Equiv.Perm (Fin n)) : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k ≤ n → Even (celanoInducedEdges arcs order k).card\n\n/-- A descent is an arc whose tail has a strictly larger label than its head. -/\ndef celanoDescentCount {n : ℕ} (arcs : Finset (Fin n × Fin n))\n    (labeling : Equiv.Perm (Fin n)) : ℕ :=\n  (arcs.filter fun e => labeling e.2 < labeling e.1).card\n\n/-- Celano, Sieger and Spiro, Problem 6.3. Supply the explicit involution as the witness. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (arcs : Finset (Fin n × Fin n)),\n    celanoSimpleOrientation arcs → celanoBipartite arcs →\n    ∃ phi : Equiv.Perm (Fin n) → Equiv.Perm (Fin n),\n      Function.Involutive phi ∧\n      (∀ labeling, phi labeling = labeling ↔ celanoEvenSequence arcs labeling.symm) ∧\n      (∀ labeling, phi labeling ≠ labeling →\n        (-1 : ℤ) ^ celanoDescentCount arcs labeling =\n          -((-1 : ℤ) ^ celanoDescentCount arcs (phi labeling)))\n",
+    "state": "preparing",
+    "target_digest": "242cb7ad440e34bb86a31f33b47f038fbfeaa720d75cb3189e2c7dbfceab446b"
+  },
+  "target_id": "proposition"
+}
