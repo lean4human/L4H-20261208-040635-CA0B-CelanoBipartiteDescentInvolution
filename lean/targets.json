@@ -24,6 +24,30 @@
           "value": "这一配对使任意二部图取向的下降带符号权重逐对抵消，并用各诱导前缀的边数逐一刻画保留下来的标号。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique permutation at n = 0 and all permutations of edgeless graphs are fixed. An odd total edge count yields full reversal and no fixed points.",
+        "correspondence": {
+          "conclusion": "One involution on the labelings has the prescribed biconditional for fixed points and gives opposite descent signs on every moved labeling.",
+          "correspondence": "The Chinese and English fields preserve the same domain, orientation quantifier, induced prefix condition, inverse labeling convention, involutivity, fixed-point equivalence and sign equality. The Git target encodes these clauses and the reviewed solution exhibits the required explicit witness.",
+          "definitions": "Fin n is [n] shifted down by one. Permutations are vertex-to-label bijections and their inverses are vertex orders. Sym2 counts unordered induced edges. Descents compare the tail and head labels strictly.",
+          "hypotheses": "Every finite simple bipartite graph and every orientation. Finset arcs exclude multiplicities, and the orientation predicate excludes loops and opposite arc pairs. The two-color predicate imposes exactly bipartiteness.",
+          "reviewer": "site-review-ZMn5BZAcIY5_WE_SuQy5rlvWZzU4Y5SLIwcA2FEAq_8",
+          "scope": "Complete Problem 6.3. The pinned witness applies to every finite simple orientation, which includes the bipartite problem as stated. The counting identity and earlier reversal special cases have their separate credits.",
+          "source_statement": "Celano, Sieger and Spiro, Eulerian Polynomials for Digraphs, arXiv:2309.07240v2, Definition 1.3 (p. 3) and Problem 6.3(a)–(b) (pp. 33–34)."
+        },
+        "dependencies": "Mathlib finite sets, equivalences, symmetric pairs, parity and integers. The explicit solution uses TrureTuring problem_6_3 at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "domains": "Natural n, the finite set of directed arcs on Fin n, permutations of Fin n and integer signed weights.",
+        "evidence": {
+          "audit_sha256": "cfb7ec91b9ec5de085e58c1c6fe079c4f2f81530f9beaccf071ed201d695ae51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2911919c4e5258e14b2200ea81d7c67b6717c3f14645730e0721bfa8be3b1f44"
+        },
+        "nonvacuity": "A one-edge graph is bipartite and the map actually moves its two labelings. Edgeless graphs always satisfy both graph hypotheses.",
+        "preparer": "site-publication-e7c33200eb9523c98521275f97ff221c654f177e",
+        "reviewer": "site-review-ZMn5BZAcIY5_WE_SuQy5rlvWZzU4Y5SLIwcA2FEAq_8",
+        "source_sha256": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee",
+        "target_digest": "242cb7ad440e34bb86a31f33b47f038fbfeaa720d75cb3189e2c7dbfceab446b"
+      },
       "source": {
         "authors": [
           "Kyle Celano",
@@ -36,7 +60,7 @@
         "revision": "e7c33200eb9523c98521275f97ff221c654f177e",
         "sha256": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "242cb7ad440e34bb86a31f33b47f038fbfeaa720d75cb3189e2c7dbfceab446b"
     }
   }
