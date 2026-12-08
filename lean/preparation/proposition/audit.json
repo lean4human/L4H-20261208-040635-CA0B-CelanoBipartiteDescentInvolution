@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty arc sets and disconnected graphs are allowed.",
+      "clause": "graph-and-orientation",
+      "conclusion": "The same conclusion holds for every orientation, including orientations with directed cycles.",
+      "definitions": "Each arc has distinct endpoints and no reverse arc in the set. The Bool partition separates the endpoints of every arc.",
+      "dependencies": "Fin, Finset, Bool, celanoSimpleOrientation, celanoBipartite.",
+      "hypotheses": "Exactly the orientations of finite simple bipartite graphs, with one arc per underlying edge.",
+      "nonvacuity": "A single edge on two vertices is a valid orientation, in either direction.",
+      "quantifiers": "For every n and every finite arc set on Fin n satisfying both hypotheses.",
+      "scope_and_credit": "arXiv:2309.07240v2 §1 and Problem 6.3, p. 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The descent count of an edgeless graph is zero.",
+      "clause": "labelings-and-descents",
+      "conclusion": "The count agrees with the source under i ↦ i + 1.",
+      "definitions": "Equiv.Perm (Fin n) gives a bijective vertex-to-label map. A descent is a strictly greater tail label.",
+      "dependencies": "Equiv.Perm, strict order on Fin, Finset.filter and card.",
+      "hypotheses": "Arc endpoints and labels lie in Fin n.",
+      "nonvacuity": "On an edge, swapping its endpoint labels switches the descent indicator.",
+      "quantifiers": "The statistic is defined on every labeling, with every directed arc tested.",
+      "scope_and_credit": "arXiv:2309.07240v2 §1, p. 2 defines the vertex-to-label bijections and the directed descent statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the condition is vacuous. At k = 1 it counts zero edges. The full prefix rules out any even sequence when the total edge count is odd.",
+      "clause": "prefix-parity",
+      "conclusion": "The prefix is even exactly when its unordered induced edge count is even.",
+      "definitions": "The image under order of indices with value less than k is the prefix. Sym2 forgets arc direction after restriction to both endpoints in the prefix.",
+      "dependencies": "celanoPrefixVertices, celanoInducedEdges, Sym2, Even.",
+      "hypotheses": "The orientation hypothesis gives exactly one arc per underlying edge.",
+      "nonvacuity": "Every order of an edgeless graph is even.",
+      "quantifiers": "Every prefix length k from 1 through n, including the full vertex order.",
+      "scope_and_credit": "arXiv:2309.07240v2 Definition 1.3, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit rule is the identity when every induced prefix count is even.",
+      "clause": "explicit-involution",
+      "conclusion": "The same map satisfies involutivity and both subsequent clauses.",
+      "definitions": "The bundled permutations encode all labelings. The existential witness is supplied by an explicit rule in the solution.",
+      "dependencies": "Equiv.Perm, Function.Involutive, lastOddPrefixReversal in the solution.",
+      "hypotheses": "The two graph hypotheses in graph-and-orientation.",
+      "nonvacuity": "For a one-edge graph the rule is the label swap.",
+      "quantifiers": "For each graph and orientation, one map on all labelings, with the square equal to the identity for every labeling.",
+      "scope_and_credit": "arXiv:2309.07240v2 Problem 6.3, p. 33. TrureTuring issue #37070 gives the general explicit construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On odd-edge graphs the fixed-point set is empty.",
+      "clause": "exact-fixed-points",
+      "conclusion": "The fixed-point set equals the inverses of the even orders.",
+      "definitions": "labeling.symm maps labels in increasing order to the corresponding vertices.",
+      "dependencies": "Equiv.symm and celanoEvenSequence.",
+      "hypotheses": "Evenness uses every induced prefix as in prefix-parity.",
+      "nonvacuity": "On edgeless graphs all labelings are fixed.",
+      "quantifiers": "For every labeling, both implications hold for the same phi.",
+      "scope_and_credit": "arXiv:2309.07240v2 Problem 6.3(a), p. 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all labelings are fixed the implication is vacuous.",
+      "clause": "sign-reversal",
+      "conclusion": "The two descent weights are exact opposites.",
+      "definitions": "The weights are integer powers of -1 with natural exponents.",
+      "dependencies": "celanoDescentCount and integer signs.",
+      "hypotheses": "The guard phi labeling ≠ labeling is exactly exclusion from the fixed-point set.",
+      "nonvacuity": "A one-edge orientation has two moved labelings of descent counts zero and one.",
+      "quantifiers": "Every moved labeling for each eligible graph and orientation.",
+      "scope_and_credit": "arXiv:2309.07240v2 Problem 6.3(b), p. 34.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2911919c4e5258e14b2200ea81d7c67b6717c3f14645730e0721bfa8be3b1f44",
+  "repository": "lean4human/L4H-20261208-040635-CA0B-CelanoBipartiteDescentInvolution",
+  "reviewer_operation": "site-review-ZMn5BZAcIY5_WE_SuQy5rlvWZzU4Y5SLIwcA2FEAq_8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every condition in Problem 6.3 is present. Definition 1.3 and the source descent statistic agree with the finite prefix and arc definitions. The witness reverses the longest prefix inducing an odd number of edges, fixing the labeling if no such prefix exists. The chosen prefix and every longer prefix have unchanged vertex sets after reversal, so the map is an involution. A selected prefix has at least two distinct vertices, and exactly its odd number of internal arcs change descent status. This proves the fixed-point and sign clauses. The pinned Lean declaration supplies this witness for every simple orientation and the adapter compiles against the immutable target.",
+  "source_digest": "b3f82fa535657608920cc258b3ad86b6a410c24ded5aba9dd46a82c947f967ee",
+  "target_id": "proposition"
+}
